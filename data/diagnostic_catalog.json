@@ -1,0 +1,13 @@
+{
+  "_note": "Fiktiver Diagnosekatalog für einen Radar-Füllstandsensor. Codes und Texte sind frei erfunden, nur der Aufbau (NE107-Kategorie, Ursache, Abhilfe) ist an typische Gerätediagnosen angelehnt.",
+  "diagnostics": {
+    "D100": {"category": "F", "message": "Hauptelektronik defekt", "cause": "Hardwarefehler in der Hauptelektronik", "remedy": "Elektronikmodul tauschen", "source": "selfcheck"},
+    "D210": {"category": "F", "message": "Echo verloren", "cause": "Kein gültiges Reflexionssignal (Schaum, Antenne bedeckt, Behälter leer)", "remedy": "Einbau und Medium prüfen, Antenne auf Ansatz prüfen", "source": "selfcheck"},
+    "D310": {"category": "C", "message": "Simulation aktiv", "cause": "Messwertsimulation wurde eingeschaltet", "remedy": "Simulation ausschalten", "source": "user"},
+    "D320": {"category": "C", "message": "Geräteverifikation läuft", "cause": "Verifikation (z. B. Heartbeat-ähnlicher Selbsttest) gestartet", "remedy": "Ende der Verifikation abwarten", "source": "verification"},
+    "D410": {"category": "S", "message": "Prozesstemperatur außerhalb Spezifikation", "cause": "Prozesstemperatur über zulässigem Bereich des Sensors", "remedy": "Prozesstemperatur prüfen, ggf. Sensor mit höherem Temperaturbereich einsetzen", "source": "monitoring"},
+    "D420": {"category": "S", "message": "Signalqualität niedrig", "cause": "Echoamplitude unter Grenzwert, Messung unsicher", "remedy": "Antenne reinigen, Ausrichtung prüfen", "source": "monitoring"},
+    "D510": {"category": "M", "message": "Ansatz an der Antenne erkannt", "cause": "Ablagerungen reduzieren die Signalamplitude (Trend)", "remedy": "Antenne bei nächster Wartung reinigen", "source": "monitoring"},
+    "D520": {"category": "M", "message": "Elektroniktemperatur steigt", "cause": "Trend der Elektroniktemperatur nahe Grenzwert", "remedy": "Sonnenschutz oder Belüftung prüfen", "source": "monitoring"}
+  }
+}

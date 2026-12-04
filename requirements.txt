@@ -1,0 +1,6 @@
+basyx-python-sdk==2.2.0
+jsonschema==4.26.0
+paho-mqtt==2.2.0
+amqtt==0.12.2
+pytest==9.2.0
+rfc3339-validator==0.1.4

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:demo:schema:device-event:1.0",
+  "title": "Geräteereignis (Gerät → Digital Twin)",
+  "type": "object",
+  "required": ["eventId", "deviceId", "timestamp", "type"],
+  "properties": {
+    "eventId": {"type": "string", "minLength": 1},
+    "deviceId": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "type": {"enum": ["diagnostic.raised", "diagnostic.cleared", "process.values"]},
+    "code": {"type": "string", "pattern": "^D[0-9]{3}$"},
+    "values": {
+      "type": "object",
+      "properties": {
+        "level_m": {"type": "number", "minimum": 0},
+        "signalQuality_dB": {"type": "number"},
+        "electronicsTemp_C": {"type": "number", "minimum": -60, "maximum": 150}
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "process.values"}}},
+     "then": {"required": ["values"], "not": {"required": ["code"]}},
+     "else": {"required": ["code"], "not": {"required": ["values"]}}}
+  ],
+  "additionalProperties": false
+}

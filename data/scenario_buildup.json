@@ -1,0 +1,21 @@
+{
+  "_note": "Simulierte Stunde eines Radar-Füllstandsensors: Ansatz an der Antenne baut sich auf, Verifikation, kurzer Echoverlust durch Schaum, Reinigung, kurze Simulation.",
+  "duration_s": 3600,
+  "diagnostics": [
+    {"t": 600,  "type": "diagnostic.raised",  "code": "D510"},
+    {"t": 1500, "type": "diagnostic.raised",  "code": "D420"},
+    {"t": 1800, "type": "diagnostic.raised",  "code": "D320"},
+    {"t": 1840, "type": "diagnostic.cleared", "code": "D320"},
+    {"t": 2400, "type": "diagnostic.raised",  "code": "D210"},
+    {"t": 2425, "type": "diagnostic.cleared", "code": "D210"},
+    {"t": 3000, "type": "diagnostic.cleared", "code": "D420"},
+    {"t": 3001, "type": "diagnostic.cleared", "code": "D510"},
+    {"t": 3300, "type": "diagnostic.raised",  "code": "D310"},
+    {"t": 3304, "type": "diagnostic.cleared", "code": "D310"}
+  ],
+  "process": {
+    "level": {"mean_m": 2.5, "amplitude_m": 1.5, "period_s": 1200, "noise_m": 0.003},
+    "signal_quality": {"start_dB": 30.0, "min_dB": 12.0, "buildup_start_s": 300, "cleaned_at_s": 3001},
+    "electronics_temp": {"start_C": 35.0, "drift_C_per_h": 4.0, "noise_C": 0.05}
+  }
+}
